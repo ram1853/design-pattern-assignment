@@ -1,0 +1,30 @@
+@startuml
+title Employee Promotion Workflow
+
+start
+
+:Create Employee;
+
+:Add Employee to Employee List;
+
+:Employee Applies for Promotion;
+
+:Check Promotion Eligibility;
+
+if (Is Employee Eligible?) then (Yes)
+
+    :Promote Employee;
+
+    :Update Employee Designation;
+
+    :Notify All Employees About Promotion;
+
+else (No)
+
+    :Reject Promotion Application;
+
+endif
+
+stop
+
+@enduml
