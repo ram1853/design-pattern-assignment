@@ -1,14 +1,8 @@
 package org.example;
 
 import org.example.common.entity.Employee;
-import org.example.service.EmployeesNotification;
-import org.example.service.PromotionEligibility;
-import org.example.service.SeniorQAPromotionEligibility;
-import org.example.service.TechLeadPromotionEligibility;
-import org.example.service.impl.Developer;
-import org.example.service.impl.SeniorQA;
-import org.example.service.impl.TechLead;
-import org.example.service.impl.Tester;
+import org.example.service.*;
+import org.example.service.impl.*;
 
 public class Main {
     static void main() {
@@ -59,6 +53,29 @@ public class Main {
             employeesNotification.notifyEmployees(kris+ " got promoted to Senior QA");
         }else {
             System.out.println(kris+ " not eligible for promotion");
+        }
+
+        Employee mayank = new Employee.Builder(new TechLead(), employeesNotification)
+                .name("Mayank")
+                .email("kris@accenture.com")
+                .city("Riga")
+                .country("Latvia")
+                .experience(16)
+                .build();
+        System.out.print("Mayank's work before promotion: ");
+        mayank.performTask();
+        System.out.println();
+
+        //Application received from Mayank for Manager Promotion
+        PromotionEligibility managerPromotionEligibility = new ManagerPromotionEligibility();
+        if(managerPromotionEligibility.isEligible(mayank)){
+            mayank.promote(new Manager());
+            System.out.print("Mayank's work after promotion: ");
+            mayank.performTask();
+            System.out.println();
+            employeesNotification.notifyEmployees(kris+ " got promoted to Manager");
+        }else {
+            System.out.println(mayank+ " not eligible for promotion");
         }
     }
 }
